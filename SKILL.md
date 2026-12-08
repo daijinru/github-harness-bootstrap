@@ -1,29 +1,31 @@
 ---
 name: github-harness-bootstrap
-description: 为 GitHub 仓库新建或补全从 issue、提交、PR 检查、受保护合并到按需发布的开发 harness。适合把这套仓库交付流程迁入其他项目，或接入已有 CI。
+description: Set up or extend issue-linked delivery in a GitHub repository, from scoped commits and PR checks through protected merges and on-demand releases. Use this skill when adopting the workflow in another project or integrating it with existing CI.
 ---
 
-# 为 GitHub 仓库建立开发 harness
+# Set up a GitHub delivery harness
 
-交付物放在目标仓库。让下一位开发者从一条真实需求出发，能找到对应提交、PR、检查结果，以及合并或发布的凭据。用户指定“仅本地”“先别提交”或“停在 PR”时，按指定阶段验收。
+**English** · [简体中文](SKILL.zh-CN.md)
 
-## 先找出目标仓库已有的约定
+Build the harness in the target repository. A maintainer should be able to follow one issue to its commits, pull request, check results, and confirmed merge or release. Honor a request to stop at local changes, a commit, or a PR.
 
-读取协作说明、Git origin 的读取和推送地址、默认分支、现有工作流、锁文件、构建和测试命令。在线时用 `gh repo view --json nameWithOwner,defaultBranchRef` 核对仓库与默认分支。记录项目真正要交付的东西，例如命令行二进制、库或容器，以及它当前的发布渠道。把现有检查的实际作业名、运行环境和授权范围带入后续配置。
+## Inspect the target
 
-## 安装并适配
+Read the repository's contributor instructions, fetch and push URLs for `origin`, default branch, workflows, lockfiles, and build and test commands. When online, confirm the repository and default branch with `gh repo view --json nameWithOwner,defaultBranchRef`. Identify what users receive (for example, a binary, package, or container) and where they get it. Record the names, runners, and permissions of existing checks so they can be reused.
 
-1. 从本 skill 目录运行 `python3 scripts/bootstrap.py /path/to/target` 预览文件。脚本支持 github.com 的 HTTPS 或 SSH origin。已有预检脚本能在干净的 Ubuntu runner 上直接运行时，加上 `--check-script scripts/ci.sh`。没有缓存的远端默认分支时，用 `--base 分支名` 指定核实过的值。不同 fetch/push 目标（如 fork）需先明确 PR 来源与目标，再按该仓库布局适配。
-2. 按预览用相同参数加 `--apply` 创建本地文件。目标仓库会得到 `.github/harness.json` 和 `scripts/harness.py`，运行时需要 Python 3、Git 和已登录的 gh。脚本遇到同名异内容文件会报告路径，逐项合并已有入口。已有 CI 时检查触发条件和作业名，补上缺失的 PR 检查。新仓库若无检查脚本，先用它自己的依赖安装、构建和测试命令接好脚本或原生工作流。只在实际需要的平台上运行构建。
-3. 依照[交付约定](assets/delivery.md)接好提 PR、保护规则与按需发布。把其中适用的步骤写进目标项目现有协作文档，以实际命令、分支、检查名和产物名替换示例。让目标仓库脱离本 skill 目录后仍可独立使用。仓库已有强制评审、合并队列或外部 CI 时，保留它们的要求。
-4. 发布按项目现有入口适配。已有发布工作流就复用。新项目要发布单个 GitHub Release 附件时，先写并本地运行打包脚本，它接收版本标签和输出文件路径，负责构建并测试实际产物。确认目标仓库没有重复发布同一版本的流程后，再给脚手架加上参数，例如 `--release-script scripts/package.sh --asset tool.tar.gz --tag-pattern 'v*' --runner ubuntu-latest`。预览会列出要新增的工作流。库、镜像、多平台产物或云服务按交付约定接入实际渠道。
+## Set up the workflow
 
-若预览返回 `release_candidate`，说明仓库已有自定义工作流。脚本将渲染好的 YAML 放在该字段供审阅。检查已有工作流是否发布同一产物，包括调用复用工作流的情形。有重叠就补全原发布作业；确认只有普通 CI 时，将该字段的内容写入新的发布工作流，再检查最终 diff。
+1. From this skill's directory, preview the change with `python3 scripts/bootstrap.py /path/to/target`. The script accepts HTTPS and SSH origins on github.com. If the project already has a shell check that runs on a clean Ubuntu runner, add `--check-script scripts/ci.sh` with its actual path. If the cached remote default branch is absent or stale, pass the verified branch name with `--base`. For forks with different fetch and push targets, identify the source and destination of the PR and adapt the workflow to that layout.
+2. Rerun the same command with `--apply` to create the previewed files. The target receives `.github/harness.json` and `scripts/harness.py`. Use Python 3, Git, and an authenticated GitHub CLI for delivery. If an existing file has different contents, inspect the reported path and integrate the changes. In a project with CI, check its triggers and job names and fill in missing PR coverage. For a new project, wire up its real dependency installation, build, and test commands and select the platforms they require.
+3. Follow the [delivery guide](assets/delivery.md) to connect pull requests, branch protection, and releases. Add the relevant commands, branch, check names, and asset names to the target project's contributor instructions. The new harness should work independently of the skill directory. Preserve the project's review requirements, merge queue, and external CI providers.
+4. Reuse an existing publisher. For a new project that ships one GitHub Release attachment, write and run a packaging script that accepts a version tag and an output path, builds the artifact, and tests it. Once you have checked for existing publishers of the same artifact, preview the release workflow by adding arguments such as `--release-script scripts/package.sh --asset tool.tar.gz --tag-pattern 'v*' --runner ubuntu-latest`. For registries, multi-platform artifacts, and deployed services, adapt the build to the target and use the delivery guide to verify what users receive.
 
-若需要“提 issue 就开始开发”，另行接入受信任的任务执行器。提交前的代码实现由开发者或该执行器完成。
+If the preview returns `release_candidate`, the repository already has a custom workflow. Inspect the rendered YAML in that field alongside existing publishers, including reusable workflows. Extend the existing job if both would publish the same artifact. If the existing workflows only run CI, write the rendered YAML to a new release workflow and review the resulting diff.
 
-## 验收
+If opening an issue should start implementation, connect a trusted task executor separately. The developer or executor implements the change before the first issue-linked commit.
 
-- 用 `python3 scripts/test_bootstrap.py -v` 可在本 skill 目录运行离线回归。对目标仓库预览、应用、重复应用。检查第二次没有新增文件，原有 CI 和用户改动均保留。在目标仓库根目录及其子目录运行生成的 `scripts/harness.py status`（子目录使用相应路径），核对仓库和分支。实际运行项目的检查命令。
-- 在隔离的 Git 仓库或目标项目已有测试中验证三种失败情形：额外暂存文件、分支混入另一 issue 的提交、检查通过但 PR 尚未合并。依照交付约定验证所选发布产物。
-- 有在线交付授权时，用一次实际变更读取 GitHub 返回的 PR URL、检查结果和合并 SHA。只在确实要求发布时触发发布。仅本地验证时，分别列出实际运行过的检查与尚需 GitHub 权限或真实产物才能验证的步骤。
+## Verify the result
+
+- Run `python3 scripts/test_bootstrap.py -v` in this skill directory for offline regression tests. On the target, preview, apply, and apply again. The second application should create zero files. Verify that existing CI and local edits are intact. Run the generated `scripts/harness.py status` from the repository root and a subdirectory using the corresponding script path. Check the repository and branch, then run the project's actual checks.
+- In an isolated Git repository or the target's existing tests, exercise three failures: an extra staged path, a branch containing commits for another issue, and a PR whose checks passed but whose merge is still pending. Verify the selected release artifact as described in the delivery guide.
+- When authorized to deliver online, follow a real change and read its PR URL, check results, and merge SHA from GitHub. Trigger a release only when requested. For local-only work, report which checks ran and which require GitHub access or a real artifact.
