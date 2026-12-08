@@ -12,7 +12,9 @@ NAME = "github-harness-bootstrap"
 FILES = (
     "LICENSE",
     "SKILL.md",
+    "SKILL.zh-CN.md",
     "assets/delivery.md",
+    "assets/delivery.zh-CN.md",
     "assets/harness.py",
     "assets/release.yml.template",
     "scripts/bootstrap.py",

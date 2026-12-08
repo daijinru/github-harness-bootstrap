@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -14,6 +15,24 @@ INSTALL = Path(__file__).with_name("bootstrap.py").resolve()
 REAL_GIT = shutil.which("git")
 PACKAGE = ["--release-script", "scripts/package.sh", "--asset", "tool.zip",
            "--tag-pattern", "release-*", "--runner", "macos-15"]
+
+
+class LanguageNavigationTests(unittest.TestCase):
+    def test_skill_and_delivery_guides_are_reachable_in_both_languages(self):
+        root = INSTALL.parents[1]
+        documents = {
+            "SKILL.md": {"SKILL.zh-CN.md", "assets/delivery.md"},
+            "SKILL.zh-CN.md": {"SKILL.md", "assets/delivery.zh-CN.md"},
+            "assets/delivery.md": {"delivery.zh-CN.md"},
+            "assets/delivery.zh-CN.md": {"delivery.md"},
+        }
+        for name, required in documents.items():
+            with self.subTest(document=name):
+                page = root / name
+                links = set(re.findall(r"\[[^\]]+\]\(([^)]+)\)", page.read_text()))
+                self.assertFalse(required - links, required - links)
+                for target in required:
+                    self.assertTrue((page.parent / target).is_file(), target)
 
 
 class BootstrapTests(unittest.TestCase):

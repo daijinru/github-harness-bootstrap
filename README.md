@@ -1,17 +1,19 @@
 # GitHub Harness Bootstrap
 
-给已有的 GitHub 仓库接入一条可追溯的交付流程：用 issue 说明需求，让每次提交关联该 issue，由 PR 检查验证改动，再从 GitHub 读取合并结果。需要发布单个下载包的项目，还可以生成按标签触发的构建和发布工作流。
+**English** · [简体中文](README.zh-CN.md)
 
-## 在另一个仓库试用
+Use a GitHub issue to track a change from the first commit through a protected pull request. This skill helps a coding agent set up that workflow in an existing repository. It includes a standalone Python harness, PR checks, and an optional tag-triggered workflow for publishing one GitHub Release asset.
 
-需要 Python 3.8+ 和 Git 2.28+。查询 issue、PR 或发布结果时，还需已登录的 GitHub CLI（`gh`）。从本项目目录指定目标 Git 仓库：
+## Try it on a repository
+
+You need Python 3.8+, Git 2.28+, and a target checkout with a github.com `origin`. To read issues, pull requests, or release receipts, sign in with the GitHub CLI (`gh`). From the skill directory, preview the files that would be created:
 
 ```sh
 python3 scripts/bootstrap.py /path/to/project
 ```
 
-预览会列出将创建的文件。核对仓库和默认分支后，在同一命令末尾加上 `--apply`。如果目标已有 CI，脚本会列出已有工作流供你接入。更多参数和交付步骤见 [skill 使用说明](SKILL.md) 和 [交付约定](assets/delivery.md)。
+Review the repository name and default branch. Add `--apply` to the same command to create the files. If the target already has CI, the preview lists its workflows so you can integrate the required checks. See the [skill instructions](SKILL.md) for setup parameters and the [delivery guide](assets/delivery.md) for the issue-to-release workflow.
 
-## 这个项目怎样交付
+## How this repository ships
 
-本仓库也使用这套 harness。运行 `bash scripts/ci.sh` 会校验本仓库的配置、打包 skill，并从解压后的文件运行回归测试。每个交付走独立的 issue、分支和 PR，`main` 的必过检查是 `harness-verify`。只有明确要求发版时才推送版本标签。详见[协作说明](AGENTS.md)。
+This repository uses its own harness. Run `bash scripts/ci.sh` to verify the generated configuration, build the skill ZIP, and run the regression suite from the extracted archive. Each change goes through an issue, a branch, and a PR. The required check on `main` is `harness-verify`. Maintainers push a version tag when a release is requested. See the [contributor instructions](AGENTS.md).
