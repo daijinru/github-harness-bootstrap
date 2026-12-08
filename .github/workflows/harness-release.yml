@@ -1,0 +1,77 @@
+name: Publish release asset
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  ASSET_NAME: "github-harness-bootstrap.zip"
+jobs:
+  build:
+    if: github.event.created && !github.event.deleted
+    runs-on: "ubuntu-latest"
+    outputs:
+      commit: ${{ steps.package.outputs.commit }}
+      digest: ${{ steps.package.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and test the tagged deliverable
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/$ASSET_NAME"
+          bash ./scripts/package.sh "$GITHUB_REF_NAME" "$output"
+          test -s "$output"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "digest=$(shasum -a 256 "$output" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-payload
+          path: ${{ runner.temp }}/${{ env.ASSET_NAME }}
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-payload
+      - name: Publish the verified asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUILT_COMMIT: ${{ needs.build.outputs.commit }}
+          DIGEST: ${{ needs.build.outputs.digest }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          ref=$(jq -rn --arg ref "tags/$tag" '$ref|@uri')
+          test "$(gh api "repos/$GH_REPO/commits/$ref" --jq .sha)" = "$BUILT_COMMIT"
+          printf '%s  %s\n' "$DIGEST" "$ASSET_NAME" | sha256sum --check
+          records=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" |
+            jq -s --arg tag "$tag" 'add // [] | map(select(.tag_name == $tag))')
+          if [[ $(jq length <<< "$records") == 0 ]]; then
+            gh release create "$tag" --draft --verify-tag --title "$tag" --generate-notes
+          fi
+          release=$(gh release view "$tag" --json isDraft,assets)
+          asset=$(jq -c --arg name "$ASSET_NAME" '.assets[] | select(.name == $name)' <<< "$release")
+          if [[ -z "$asset" ]]; then
+            test "$(jq -r .isDraft <<< "$release")" = true
+            gh release upload "$tag" "$ASSET_NAME"
+          fi
+          gh release download "$tag" --pattern "$ASSET_NAME" --dir "$RUNNER_TEMP/verify"
+          printf '%s  %s\n' "$DIGEST" "$RUNNER_TEMP/verify/$ASSET_NAME" | sha256sum --check
+          if [[ $(jq -r .isDraft <<< "$release") == true ]]; then
+            gh release edit "$tag" --draft=false
+          fi
