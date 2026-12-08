@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="838" viewBox="0 0 1160 838" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Harness Bootstrap · 仓库接入与交付架构</title>
+  <desc id="desc">The bootstrap script installs a repository-bound helper and config and integrates CI. A developer or agent implements an issue, then a PR passes Actions checks and merges into protected main. An explicit version tag starts a separate release. The local helper confirms the merge SHA and verifies released bytes. 脚手架在目标仓库生成配置和命令；开发者或代理接手 issue，PR 检查通过后合并；推送版本标签才会触发发布。</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#2c4452"/></pattern>
+    <style>
+      text { font-family: "Inter", "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="1160" height="838" rx="16" fill="#0c1821"/>
+  <rect x="1" y="1" width="1158" height="836" rx="16" fill="url(#grid)" stroke="#2a404d"/>
+
+  <text x="40" y="56" font-size="38" font-weight="700" fill="#f0f7f9">GitHub Harness Bootstrap</text>
+  <text x="41" y="93" font-size="22" font-weight="550" fill="#bdcdd5">从仓库接入到版本发布</text>
+  <text x="282" y="92" font-size="18" font-weight="400" fill="#9bb1be">Repository setup, pull requests and releases</text>
+  <path d="M40 117h1080" stroke="#39505b"/>
+  <path d="M40 147v18" stroke="#90a9b7" stroke-width="3" stroke-linecap="round"/>
+  <text x="54" y="162" font-size="22" font-weight="650" fill="#f0f7f9">一次性接入</text>
+  <text x="184" y="161" font-size="17" font-weight="400" fill="#bdcdd5">Repository setup</text>
+  <g><rect x="40" y="183" width="260" height="145" rx="10" fill="#1b3041" stroke="#3c576a" stroke-width="1.5"/>
+  <text x="58" y="210" font-size="12.5" font-weight="600" fill="#94cfff" class="code" letter-spacing=".65">SKILL SOURCE</text>
+  <text x="58" y="248" font-size="24" font-weight="650" fill="#f0f7f9">Skill 指南与模板</text>
+  <text x="58" y="277" font-size="16.5" font-weight="450" fill="#bdcdd5">Guide and reusable assets</text>
+  <text x="58" y="307" font-size="14.5" font-weight="500" fill="#94cfff" class="code">SKILL.md  +  assets/</text>
+  </g>
+  <path d="M306 255H342m-7 -5 7 5-7 5" stroke="#96acb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="351" y="183" width="285" height="145" rx="10" fill="#102d2c" stroke="#345853" stroke-width="1.5"/>
+  <text x="369" y="210" font-size="12.5" font-weight="600" fill="#79ddbf" class="code" letter-spacing=".65">LOCAL · SETUP</text>
+  <text x="369" y="248" font-size="24" font-weight="650" fill="#f0f7f9">bootstrap.py</text>
+  <text x="369" y="277" font-size="16.5" font-weight="450" fill="#bdcdd5">预览后写入 · Preview, then apply</text>
+  <text x="369" y="307" font-size="14.5" font-weight="500" fill="#79ddbf" class="code">--apply</text>
+  </g>
+  <path d="M642 255H678m-7 -5 7 5-7 5" stroke="#96acb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="687" y="183" width="433" height="145" rx="10" fill="#102d2c" stroke="#345853" stroke-width="1.5"/>
+  <text x="705" y="210" font-size="12.5" font-weight="600" fill="#79ddbf" class="code" letter-spacing=".65">TARGET REPOSITORY</text>
+  <text x="705" y="248" font-size="24" font-weight="650" fill="#f0f7f9">目标仓库 · Target repository</text>
+  <text x="705" y="277" font-size="16.5" font-weight="450" fill="#bdcdd5">scripts/harness.py  +  .github/harness.json</text>
+  <text x="705" y="307" font-size="14.5" font-weight="500" fill="#79ddbf">复用已有 CI，或生成工作流 · Reuse or generate CI</text>
+  </g>
+  <path d="M40 373v18" stroke="#90a9b7" stroke-width="3" stroke-linecap="round"/>
+  <text x="54" y="388" font-size="22" font-weight="650" fill="#f0f7f9">日常交付</text>
+  <text x="162" y="387" font-size="17" font-weight="400" fill="#bdcdd5">Issue to protected merge</text>
+  <path d="M249 481H280m-7 -5 7 5-7 5" stroke="#96acb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M551 481H582m-7 -5 7 5-7 5" stroke="#96acb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M837 481H868m-7 -5 7 5-7 5" stroke="#96acb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="40" y="409" width="203" height="145" rx="10" fill="#302a21" stroke="#60503a" stroke-width="1.5"/>
+  <text x="58" y="436" font-size="12.5" font-weight="600" fill="#f4c783" class="code" letter-spacing=".65">GITHUB</text>
+  <text x="58" y="474" font-size="24" font-weight="650" fill="#f0f7f9">Issue</text>
+  <text x="58" y="503" font-size="16.5" font-weight="450" fill="#bdcdd5">需求与验收条件</text>
+  <text x="58" y="533" font-size="14.5" font-weight="500" fill="#f4c783">Scope &amp; acceptance</text>
+  </g>
+  <g><rect x="289" y="409" width="256" height="145" rx="10" fill="#102d2c" stroke="#345853" stroke-width="1.5"/>
+  <text x="307" y="436" font-size="12.5" font-weight="600" fill="#79ddbf" class="code" letter-spacing=".65">LOCAL · DEVELOPER / AGENT</text>
+  <text x="307" y="474" font-size="24" font-weight="650" fill="#f0f7f9">实现与提交</text>
+  <text x="307" y="503" font-size="16.5" font-weight="450" fill="#bdcdd5">Implement &amp; commit</text>
+  <text x="307" y="533" font-size="14.5" font-weight="500" fill="#79ddbf" class="code">Refs: #N · verify-branch</text>
+  </g>
+  <g><rect x="591" y="409" width="240" height="145" rx="10" fill="#302a21" stroke="#60503a" stroke-width="1.5"/>
+  <text x="609" y="436" font-size="12.5" font-weight="600" fill="#f4c783" class="code" letter-spacing=".65">GITHUB ACTIONS</text>
+  <text x="609" y="474" font-size="24" font-weight="650" fill="#f0f7f9">PR 检查</text>
+  <text x="609" y="503" font-size="16.5" font-weight="450" fill="#bdcdd5">Run project checks</text>
+  <text x="609" y="533" font-size="14.5" font-weight="500" fill="#f4c783" class="code">harness-verify</text>
+  </g>
+  <g><rect x="877" y="409" width="243" height="145" rx="10" fill="#1b3041" stroke="#3c576a" stroke-width="1.5"/>
+  <text x="895" y="436" font-size="12.5" font-weight="600" fill="#94cfff" class="code" letter-spacing=".65">GITHUB → LOCAL</text>
+  <text x="895" y="474" font-size="24" font-weight="650" fill="#f0f7f9">合并到 main</text>
+  <text x="895" y="503" font-size="16.5" font-weight="450" fill="#bdcdd5">Protected merge to main</text>
+  <text x="895" y="533" font-size="14.5" font-weight="500" fill="#94cfff" class="code">merge-receipt → SHA</text>
+  </g>
+  <path d="M40 599v18" stroke="#90a9b7" stroke-width="3" stroke-linecap="round"/>
+  <text x="54" y="614" font-size="22" font-weight="650" fill="#f0f7f9">按需发版</text>
+  <text x="162" y="613" font-size="17" font-weight="400" fill="#bdcdd5">On-demand release</text>
+  <g><rect x="40" y="635" width="302" height="145" rx="10" fill="#102d2c" stroke="#345853" stroke-width="1.5"/>
+  <text x="58" y="662" font-size="12.5" font-weight="600" fill="#79ddbf" class="code" letter-spacing=".65">LOCAL · MAINTAINER</text>
+  <text x="58" y="700" font-size="24" font-weight="650" fill="#f0f7f9">推送版本标签</text>
+  <text x="58" y="729" font-size="16.5" font-weight="450" fill="#bdcdd5">Tag a verified commit on main</text>
+  <text x="58" y="759" font-size="14.5" font-weight="500" fill="#79ddbf" class="code">git push origin v1.2.3</text>
+  </g>
+  <path d="M348 707H384m-7 -5 7 5-7 5" stroke="#96acb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="393" y="635" width="338" height="145" rx="10" fill="#302a21" stroke="#60503a" stroke-width="1.5"/>
+  <text x="411" y="662" font-size="12.5" font-weight="600" fill="#f4c783" class="code" letter-spacing=".65">GITHUB ACTIONS → RELEASES</text>
+  <text x="411" y="700" font-size="24" font-weight="650" fill="#f0f7f9">构建、测试、发布</text>
+  <text x="411" y="729" font-size="16.5" font-weight="450" fill="#bdcdd5">Build, test and publish the ZIP</text>
+  <text x="411" y="759" font-size="14.5" font-weight="500" fill="#f4c783" class="code">github-harness-bootstrap.zip</text>
+  </g>
+  <path d="M737 707H773m-7 -5 7 5-7 5" stroke="#96acb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="782" y="635" width="338" height="145" rx="10" fill="#1b3041" stroke="#3c576a" stroke-width="1.5"/>
+  <text x="800" y="662" font-size="12.5" font-weight="600" fill="#94cfff" class="code" letter-spacing=".65">LOCAL · RELEASE RECEIPT</text>
+  <text x="800" y="700" font-size="24" font-weight="650" fill="#f0f7f9">下载并校验</text>
+  <text x="800" y="729" font-size="16.5" font-weight="450" fill="#bdcdd5">Verify the asset size and digest</text>
+  <text x="800" y="759" font-size="14.5" font-weight="500" fill="#94cfff" class="code">release-receipt → SHA-256</text>
+  </g>
+</svg>

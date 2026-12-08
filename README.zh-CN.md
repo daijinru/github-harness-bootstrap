@@ -4,6 +4,8 @@
 
 给已有的 GitHub 仓库接入一条可追溯的交付流程：用 issue 说明需求，让每次提交关联该 issue，由 PR 检查验证改动，再从 GitHub 读取合并结果。需要发布单个下载包的项目，还可以生成按标签触发的构建和发布工作流。
 
+![GitHub Harness Bootstrap 架构。首次接入会在目标仓库生成命令和配置。日常改动从 issue 经本地实现、PR 检查后合并；按需推送版本标签才会触发发布。](docs/architecture.svg)
+
 ## 在另一个仓库试用
 
 需要 Python 3.8+ 和 Git 2.28+。查询 issue、PR 或发布结果时，还需已登录的 GitHub CLI（`gh`）。从本项目目录指定目标 Git 仓库：
